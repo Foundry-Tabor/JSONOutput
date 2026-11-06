@@ -31,6 +31,8 @@ export default class JsonOutput extends LightningElement {
 }
 
 // Pretty JSON for the page; tolerates circular references and non-JSON values.
+// JSON.stringify returns undefined (it doesn't throw) for undefined, functions
+// and symbols, so fall back to String() to keep an unresolved value visible.
 function stringify(value) {
   if (typeof value === "string") {
     return value;
@@ -49,7 +51,7 @@ function stringify(value) {
         return val;
       },
       2
-    );
+    ) ?? String(value);
   } catch {
     return String(value);
   }
