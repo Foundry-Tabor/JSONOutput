@@ -4,8 +4,6 @@ A Lightning Web Component for LWR Experience Cloud sites that shows what an Expe
 
 It's a single bundle with no Apex, objects or other dependencies, so it can be deployed to any org.
 
-For the full write-up (who it's for, how it works and where to use it), see [docs/blog-post.md](docs/blog-post.md).
-
 ## Install
 
 ```bash
@@ -46,3 +44,7 @@ force-app/main/default/lwc/jsonOutput/
   platformApis.js         platform modules listed by "Log platform APIs"
   jsonOutput.svg          Builder icon
 ```
+
+## License
+
+[MIT](LICENSE), © 2026 FOUNDRY TABOR LLC.
