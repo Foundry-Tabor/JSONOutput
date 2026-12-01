@@ -1,20 +1,21 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>66.0</apiVersion>
   <isExposed>true</isExposed>
   <masterLabel>JSON Output</masterLabel>
-  <description>Logs a Builder expression to the console (and optionally the page) for debugging LWR site data bindings.</description>
+  <description
+  >Logs a Builder expression to the console (and optionally the page) for debugging LWR site data bindings.</description>
   <targets>
     <target>lightningCommunity__Page</target>
     <target>lightningCommunity__Default</target>
   </targets>
   <targetConfigs>
     <targetConfig targets="lightningCommunity__Default">
-      <property name="consoleLabel" type="String" label="Console Log Label" default="JSON Output"/>
-      <property name="labelColor" type="Color" label="Label Color"/>
-      <property name="data" type="String" label="Nested Expression" default="{!Item}"/>
-      <property name="printToPage" type="Boolean" label="Show output in page"/>
-      <property name="logPlatformApis" type="Boolean" label="Log platform APIs" default="false"/>
+      <property name="consoleLabel" type="String" label="Console Log Label" default="JSON Output" />
+      <property name="labelColor" type="Color" label="Label Color" />
+      <property name="data" type="String" label="Nested Expression" default="{!Item}" />
+      <property name="printToPage" type="Boolean" label="Show output in page" />
+      <property name="logPlatformApis" type="Boolean" label="Log platform APIs" default="false" />
     </targetConfig>
   </targetConfigs>
 </LightningComponentBundle>
