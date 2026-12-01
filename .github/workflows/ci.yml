@@ -1,0 +1,103 @@
+name: CI
+
+# The quick checks, on Linux, for every pull request and push to main. Each
+# job runs one part of scripts/check.sh, so a failure here fails the same way
+# on a Mac.
+#
+# Actions are pinned to commits, not tags (which can be moved to point at
+# other code); the comment says which release each is. Dependabot updates
+# both.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to a pull request replaces its older run; every push to main
+# keeps its own.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  workflows:
+    name: workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: &mise 2026.11.14
+          install_args: --locked jactionlint zizmor
+      - run: scripts/check.sh workflows
+
+  shell:
+    name: shell
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: *mise
+          install_args: --locked shellcheck shfmt
+      - run: scripts/check.sh shell
+
+  toml:
+    name: toml
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: *mise
+          install_args: --locked taplo
+      - run: scripts/check.sh toml
+
+  markdown:
+    name: markdown
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: *mise
+          install_args: --locked rumdl
+      - run: scripts/check.sh markdown
+
+  salesforce:
+    name: salesforce
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: 2026.11.14
+          install_args: --locked node
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: scripts/check.sh salesforce

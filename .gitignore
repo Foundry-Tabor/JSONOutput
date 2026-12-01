@@ -1,4 +1,35 @@
+# Salesforce cache
 .sf/
 .sfdx/
+.localdevserver/
+deploy-options.json
+
+# A package.xml made for a one-off deploy or retrieve.
+package.xml
+
+# LWC VS Code autocomplete
+**/lwc/jsconfig.json
+
+# LWC Jest coverage reports
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
 node_modules/
+
+# ESLint cache
+.eslintcache
+
+# macOS
 .DS_Store
+
+# Secrets never go in git: keep them in .env (ignored here) or the Keychain.
+.env
+.env.*
+!.env.example
+
+# rumdl's cache. Its own .gitignore keeps it out of git, but Prettier doesn't read that one.
+/.rumdl_cache
