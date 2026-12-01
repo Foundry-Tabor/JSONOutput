@@ -2,6 +2,10 @@
 
 Choices someone could later question: a library picked, a lint rule turned off, a feature left out. Newest first. One entry each, with the date, what was chosen, why, and what was given up.
 
+## 2026-12-01: Salesforce's own style
+
+JSON Output now uses the `.prettierrc` from Salesforce's sample apps (lwc-recipes, dreamhouse-lwc, apex-recipes), the standard for every Salesforce project in the template: four spaces, single quotes, no trailing commas and 80 columns, with JSON at four spaces too. YAML keeps two spaces and double quotes like every repo's CI files, and `sfdx-project.json` is left to the Salesforce CLI. This replaces the two spaces and double quotes kept in the entry below. Given up: nothing but a one-time reformat.
+
 ## 2026-12-01: Salesforce toolchain, as Kalends has it
 
 Prettier (with the XML plugin), ESLint with Salesforce's LWC config, the SLDS linter and `sfdx-lwc-jest`, pinned in `package-lock.json`, with Node pinned in `mise.toml`. Husky runs the hooks rather than Lefthook, since Salesforce projects use Husky. The code keeps its existing style (two spaces, double quotes, Prettier's defaults) rather than taking Kalends'. The XML plugin breaks a long `<description>` tag across two lines; that's accepted, as in Kalends, rather than turning the plugin off.

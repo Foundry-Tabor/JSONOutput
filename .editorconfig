@@ -16,9 +16,16 @@ indent_style = space
 indent_size = 4
 space_redirects = true
 
-# Salesforce code: two spaces, as .prettierrc formats it (Prettier's defaults).
-[*.{js,html,css,xml,json}]
+# Salesforce code: Salesforce's own style, from its sample apps (lwc-recipes,
+# dreamhouse-lwc, apex-recipes): four spaces and 80 columns, as .prettierrc
+# formats it. YAML keeps two spaces (below), like every stack's CI files.
+[*.{cls,trigger,apex,js,html,css,xml,json,cmp,page,component}]
 indent_style = space
+indent_size = 4
+max_line_length = 80
+
+# The Salesforce CLI writes this file with two spaces; Prettier leaves it alone.
+[sfdx-project.json]
 indent_size = 2
 
 [*.{yml,yaml}]

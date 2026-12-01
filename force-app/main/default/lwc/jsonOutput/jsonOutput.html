@@ -1,12 +1,12 @@
 <template>
-  <template lwc:if={isBuilderPreview}>
-    <div class="slds-m-around_medium slds-text-align_center">
-      <div class="slds-text-title_bold">JSON Output</div>
-      <div class="slds-text-body_small">Data debugger</div>
-    </div>
-  </template>
-  <template lwc:if={printToPage}>
-    <pre class="output">{output}</pre>
-  </template>
-  <template lwc:else>{output}</template>
+    <template lwc:if={isBuilderPreview}>
+        <div class="slds-m-around_medium slds-text-align_center">
+            <div class="slds-text-title_bold">JSON Output</div>
+            <div class="slds-text-body_small">Data debugger</div>
+        </div>
+    </template>
+    <template lwc:if={printToPage}>
+        <pre class="output">{output}</pre>
+    </template>
+    <template lwc:else>{output}</template>
 </template>
