@@ -1,0 +1,12 @@
+# Prettier checks the code and metadata (scripts/check.sh salesforce).
+.sfdx
+.sf
+.localdevserver
+coverage/
+
+# rumdl checks the Markdown (scripts/check.sh markdown).
+**/*.md
+
+# Generated lock files.
+mise.lock
+package-lock.json

@@ -1,0 +1,15 @@
+# Decisions
+
+Choices someone could later question: a library picked, a lint rule turned off, a feature left out. Newest first. One entry each, with the date, what was chosen, why, and what was given up.
+
+## 2026-12-01: Salesforce toolchain, as Kalends has it
+
+Prettier (with the XML plugin), ESLint with Salesforce's LWC config, the SLDS linter and `sfdx-lwc-jest`, pinned in `package-lock.json`, with Node pinned in `mise.toml`. Husky runs the hooks rather than Lefthook, since Salesforce projects use Husky. The code keeps its existing style (two spaces, double quotes, Prettier's defaults) rather than taking Kalends'. The XML plugin breaks a long `<description>` tag across two lines; that's accepted, as in Kalends, rather than turning the plugin off.
+
+## 2026-12-01: SLDS linter warnings left for now
+
+The output box uses fixed colours and sizes, which the SLDS linter suggests replacing with SLDS 2 styling hooks (6 warnings, no errors). The check fails only on errors. Moving to the hooks is worth doing, but it changes how the box looks, so it's a change of its own.
+
+## 2026-12-01: Started from the project template
+
+The checks, hooks, pinned tools and docs come from `~/Code/project-template`, so the rules hold from here on instead of being added later.
