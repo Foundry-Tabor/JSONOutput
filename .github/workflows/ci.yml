@@ -23,7 +23,7 @@ permissions: {}
 jobs:
   workflows:
     name: workflows
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -39,7 +39,7 @@ jobs:
 
   shell:
     name: shell
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -55,7 +55,7 @@ jobs:
 
   toml:
     name: toml
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -71,7 +71,7 @@ jobs:
 
   markdown:
     name: markdown
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -87,7 +87,7 @@ jobs:
 
   salesforce:
     name: salesforce
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
       contents: read
