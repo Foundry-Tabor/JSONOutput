@@ -1,0 +1,26 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 120
+
+# One paragraph per line; rumdl's line-length rule is off.
+[*.md]
+max_line_length = off
+
+[*.sh]
+indent_style = space
+indent_size = 4
+space_redirects = true
+
+# Salesforce code: two spaces, as .prettierrc formats it (Prettier's defaults).
+[*.{js,html,css,xml,json}]
+indent_style = space
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2

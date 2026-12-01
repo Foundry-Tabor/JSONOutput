@@ -45,6 +45,10 @@ force-app/main/default/lwc/jsonOutput/
   jsonOutput.svg          Builder icon
 ```
 
+## Development
+
+The checks, tests and tools are in [docs/development.md](docs/development.md); [CLAUDE.md](CLAUDE.md) has the working rules. After cloning: `mise install`, then `npm ci`, then `scripts/check.sh`.
+
 ## License
 
 [MIT](LICENSE), © 2026 FOUNDRY TABOR LLC.
