@@ -39,19 +39,21 @@ function stringify(value) {
   }
   const seen = new WeakSet();
   try {
-    return JSON.stringify(
-      value,
-      (key, val) => {
-        if (typeof val === "object" && val !== null) {
-          if (seen.has(val)) {
-            return "[Circular]";
+    return (
+      JSON.stringify(
+        value,
+        (key, val) => {
+          if (typeof val === "object" && val !== null) {
+            if (seen.has(val)) {
+              return "[Circular]";
+            }
+            seen.add(val);
           }
-          seen.add(val);
-        }
-        return val;
-      },
-      2
-    ) ?? String(value);
+          return val;
+        },
+        2
+      ) ?? String(value)
+    );
   } catch {
     return String(value);
   }
