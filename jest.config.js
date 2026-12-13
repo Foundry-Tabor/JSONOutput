@@ -5,6 +5,9 @@ const { jestConfig } = require('@salesforce/sfdx-lwc-jest/config');
 module.exports = {
     ...jestConfig,
     modulePathIgnorePatterns: ['<rootDir>/.localdevserver'],
+    transformIgnorePatterns: [
+        '/node_modules/(?!(.*@lwc/)|(.*@salesforce/sfdx-lwc-jest/src/lightning-stubs)/)'
+    ],
     moduleNameMapper: {
         '^(commerce|experience)/.+$': '<rootDir>/jest/mocks/platformModule.js'
     }
