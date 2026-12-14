@@ -1,10 +1,17 @@
+/*
+ * SLDS 2 styling hooks, so the box follows the site's theme (dark mode
+ * included). Each fallback is the value the box had before, which is what
+ * it shows where the hooks aren't defined.
+ */
 .output {
-  max-height: 32rem;
-  overflow: auto;
-  padding: 0.75rem;
-  font-size: 0.75rem;
-  white-space: pre-wrap;
-  word-break: break-word;
-  background: #f3f3f3;
-  border: 1px dashed #c9c9c9;
+    /* No hook covers a box height; this keeps long output scrollable. */
+    max-height: 32rem;
+    overflow: auto;
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--slds-g-color-surface-2, #f3f3f3);
+    border: var(--slds-g-sizing-border-1, 1px) dashed
+        var(--slds-g-color-border-1, #c9c9c9);
 }
