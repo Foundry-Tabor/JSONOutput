@@ -4,6 +4,9 @@
 .localdevserver
 coverage/
 
+# The Salesforce CLI writes this one, with two spaces.
+sfdx-project.json
+
 # rumdl checks the Markdown (scripts/check.sh markdown).
 **/*.md
 

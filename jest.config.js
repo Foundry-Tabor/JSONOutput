@@ -1,11 +1,11 @@
-const { jestConfig } = require("@salesforce/sfdx-lwc-jest/config");
+const { jestConfig } = require('@salesforce/sfdx-lwc-jest/config');
 
 // The commerce/* and experience/* platform modules only exist in an org, so the
 // tests load one stand-in module for each of them.
 module.exports = {
-  ...jestConfig,
-  modulePathIgnorePatterns: ["<rootDir>/.localdevserver"],
-  moduleNameMapper: {
-    "^(commerce|experience)/.+$": "<rootDir>/jest/mocks/platformModule.js"
-  }
+    ...jestConfig,
+    modulePathIgnorePatterns: ['<rootDir>/.localdevserver'],
+    moduleNameMapper: {
+        '^(commerce|experience)/.+$': '<rootDir>/jest/mocks/platformModule.js'
+    }
 };
