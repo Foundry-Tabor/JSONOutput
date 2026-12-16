@@ -2,6 +2,10 @@
 
 Choices someone could later question: a library picked, a lint rule turned off, a feature left out. Newest first. One entry each, with the date, what was chosen, why, and what was given up.
 
+## 2026-12-15: A private repository with CI, a public one to fork
+
+Work moves to `Foundry-Tabor/jsonoutput`, which is private and keeps the checks on Foundry Tabor's own Linux runner. `Foundry-Tabor/JSONOutput` stays public at the address the write-up links, with the same history and the `v1.0.0` tag and release, minus `.github/`: no workflows and no Dependabot config. The reason is that a public repository whose CI runs on a self-hosted runner hands strangers a way onto that machine: a fork's pull request runs in the base repository's context and checks out the fork's own `scripts/check.sh`, which the jobs run. Guarding the five jobs with a condition on the pull request's head repository was written and tested first, as pull request #5, and dropped in favour of this, which needs no condition to be right: with no workflow in the base branch there is nothing for a fork's pull request to run. Anyone cloning or forking the public repository still gets `scripts/check.sh`, the hooks and the pinned tools, so the same checks run on their own machine. Given up: two repositories to keep in step, the public one being the private one's history plus a commit that removes `.github/`.
+
 ## 2026-12-01: SLDS 2 styling hooks for the output box
 
 The output box's padding, font size, background, border width and border colour are now SLDS 2 styling hooks (`--slds-g-spacing-3`, `--slds-g-font-scale-neg-1`, `--slds-g-color-surface-2`, `--slds-g-sizing-border-1`, `--slds-g-color-border-1`), so it follows the site's theme, dark mode included. Each falls back to the old fixed value, so a site without SLDS 2 looks as before. This settles the "warnings left for now" entry below. One warning stays: no hook covers the box's 32rem maximum height. Given up: on an SLDS 2 site the box takes the theme's values, which can differ slightly from the old ones.
