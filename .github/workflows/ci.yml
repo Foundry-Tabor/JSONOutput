@@ -8,6 +8,15 @@ name: CI
 # machine on the Mac mini), never on GitHub's paid runners: if it's offline,
 # they wait. Never change runs-on to a GitHub-hosted label.
 #
+# The repository is public, so every job is guarded, and both halves of the
+# condition matter. A fork's pull request runs in this repository's context,
+# which makes repository_owner 'Foundry-Tabor' whoever opened it, and the
+# checkout brings the fork's own scripts/check.sh: without the head-repository
+# comparison a stranger could run their code on the runner. A push has no pull
+# request to compare, which is what the event-name test is for: drop it and
+# main stops being checked. Dependabot branches live in this repository, so
+# its pull requests still run.
+#
 # Actions are pinned to commits, not tags (which can be moved to point at
 # other code); the comment says which release each is. Dependabot updates
 # both.
@@ -27,6 +36,10 @@ permissions: {}
 jobs:
   workflows:
     name: workflows
+    if: >-
+      github.repository_owner == 'Foundry-Tabor' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
@@ -43,6 +56,10 @@ jobs:
 
   shell:
     name: shell
+    if: >-
+      github.repository_owner == 'Foundry-Tabor' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
@@ -59,6 +76,10 @@ jobs:
 
   toml:
     name: toml
+    if: >-
+      github.repository_owner == 'Foundry-Tabor' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
@@ -75,6 +96,10 @@ jobs:
 
   markdown:
     name: markdown
+    if: >-
+      github.repository_owner == 'Foundry-Tabor' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:
@@ -91,6 +116,10 @@ jobs:
 
   salesforce:
     name: salesforce
+    if: >-
+      github.repository_owner == 'Foundry-Tabor' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, linux, foundry-tabor]
     timeout-minutes: 15
     permissions:

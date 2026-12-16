@@ -10,6 +10,7 @@ The component holds nothing itself. What's at stake is whatever its expression r
 
 - A site visitor, signed in or a guest, who reads the console or the page.
 - An admin or builder who sets an expression that reaches more data than they meant to show.
+- Anyone at all, now the repository is public: a fork and a pull request are enough to ask CI to run their code.
 
 ## Threats and what stops them
 
@@ -24,6 +25,10 @@ The printed value is set as text in a `<pre>`, never as HTML, so markup in data 
 ### Very large or circular values
 
 Circular references print as `[Circular]` instead of failing. A very large value prints in a box with a fixed maximum height that scrolls.
+
+### Someone else's code on the self-hosted runner
+
+CI runs on Foundry Tabor's own Linux machine, and a fork's pull request runs in this repository's context with the fork's version of the tracked `scripts/check.sh`. What stops it: every job in `.github/workflows/ci.yml` runs only for a push or for a pull request whose head is a branch in this repository, so a fork's pull request is skipped rather than queued, and GitHub holds fork pull requests from every external contributor (`all_external_contributors`) for approval before any workflow runs.
 
 ## What's left
 
