@@ -7,7 +7,6 @@ Read this before changing anything. The [README](README.md) and `docs/` say what
 - **One bundle, nothing else:** no Apex, objects, static resources or npm packages at runtime, so it deploys to any org. Dev tools in `package.json` are fine.
 - **A debugging aid, never left on a live page:** it shows whatever its expression resolves to, to anyone who can see the page ([threat model](docs/threat-model.md)). Keep the README's "remove it before publishing" advice.
 - **Works without Commerce** once the `commerce/*` lines in `platformApis.js` are removed; keep those imports in that one file.
-- **Clean-room:** nothing from client work, and no client names, in code, tests, docs or commit messages.
 
 ## Before you call a change done
 
