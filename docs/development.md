@@ -2,7 +2,7 @@
 
 ## Where the code lives
 
-Two repositories hold the same history. `Foundry-Tabor/jsonoutput` is private, and it is where the work happens: it has `.github/`, so the checks run on Foundry Tabor's Linux runner and Dependabot proposes updates. `Foundry-Tabor/JSONOutput` is public, at the address the write-up links, and carries that history with `.github/` removed, so there is no workflow for a fork's pull request to run on the runner. Publishing means bringing the private history across without bringing the workflows back.
+Two repositories hold the same history. `Foundry-Tabor/json-output` is private, and it is where the work happens: it has `.github/`, so the checks run on Foundry Tabor's Linux runner and Dependabot proposes updates. `Foundry-Tabor/JSONOutput` is public, at the address the write-up links, and carries that history with `.github/` removed, so there is no workflow for a fork's pull request to run on the runner. Publishing means bringing the private history across without bringing the workflows back.
 
 ## Checks
 
