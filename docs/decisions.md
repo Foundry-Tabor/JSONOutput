@@ -2,6 +2,10 @@
 
 Choices someone could later question: a library picked, a lint rule turned off, a feature left out. Newest first. One entry each, with the date, what was chosen, why, and what was given up.
 
+## 2026-12-21: ESLint stays on 9
+
+Dependabot skips ESLint 10 and later. `@salesforce/eslint-config-lwc`, `@lwc/eslint-plugin-lwc` and the `@babel/eslint-parser` 7 they need accept nothing newer than 9, so `npm ci` refuses the install, and one refused package fails the whole grouped pull request. Drop the `ignore` in `.github/dependabot.yml` when Salesforce's config accepts 10. Given up: Dependabot won't say when that day comes.
+
 ## 2026-12-21: One public repository, with CI on GitHub's runners
 
 CI runs on GitHub's own runners (`ubuntu-latest`), and `Foundry-Tabor/JSONOutput` is the only repository. This replaces the split below. The checks went to Foundry Tabor's own runner on 2026-12-01, when the repository was private, to save GitHub-hosted minutes. When it went public that reason ended, since GitHub's runners are free for public repositories, but the split was made to protect the runner instead of moving off it. Nothing here needs a Mac. GitHub's runners also make a fork's pull request safe to check, so contributors see results on their own work. Given up: nothing but the spare capacity of a machine that was already running.
