@@ -26,9 +26,9 @@ The printed value is set as text in a `<pre>`, never as HTML, so markup in data 
 
 Circular references print as `[Circular]` instead of failing. A very large value prints in a box with a fixed maximum height that scrolls.
 
-### Someone else's code on the self-hosted runner
+### Someone else's code in CI
 
-The checks run on Foundry Tabor's own Linux machine. A fork's pull request runs in the base repository's context and checks out the fork's version of `scripts/check.sh`, a tracked file the fork is free to rewrite and the jobs then run, so a public repository carrying these workflows would let anyone run code on that machine. What stops it: the workflows live only in the private repository, which nobody outside Foundry Tabor can fork, and the public repository has no `.github/` at all, so a fork's pull request has nothing to run. GitHub also holds fork pull requests from every external contributor (`all_external_contributors`) for approval, which guards nothing once the workflows are gone but costs nothing to leave on.
+A fork's pull request runs the fork's own version of `scripts/check.sh`, so anyone can put code into a CI job. What stops it doing harm: the jobs run on GitHub's runners, throwaway machines that hold nothing of Foundry Tabor's; the workflow's token can only read this repository, which is public anyway; the jobs use no secrets; and GitHub holds pull requests from outside contributors until someone approves the run. Pointing `runs-on` at a self-hosted runner would undo the first of these.
 
 ## What's left
 

@@ -2,11 +2,11 @@
 
 ## Where the code lives
 
-Two repositories hold the same history. `Foundry-Tabor/json-output` is private, and it is where the work happens: it has `.github/`, so the checks run on Foundry Tabor's Linux runner and Dependabot proposes updates. `Foundry-Tabor/JSONOutput` is public, at the address the write-up links, and carries that history with `.github/` removed, so there is no workflow for a fork's pull request to run on the runner. Publishing means bringing the private history across without bringing the workflows back.
+Everything is in `Foundry-Tabor/JSONOutput`, which is public: the code, the checks and the releases. CI runs on GitHub's own runners, which are free for a public repository, and Dependabot proposes updates there.
 
 ## Checks
 
-`scripts/check.sh` runs every check that applies to this repo; `scripts/check.sh NAME` runs one. The pre-push hook runs the ones that fit the files being pushed, and in the private repository CI runs the same script, one check per job.
+`scripts/check.sh` runs every check that applies to this repo; `scripts/check.sh NAME` runs one. The pre-push hook runs the ones that fit the files being pushed, and CI runs the same script, one check per job.
 
 | Check | What it runs |
 |---|---|
@@ -26,4 +26,4 @@ Two repositories hold the same history. `Foundry-Tabor/json-output` is private, 
 
 ## Updating tools
 
-`mise outdated` lists newer versions of the pinned tools. Update one in its own commit: change `mise.toml`, run `mise install` and `mise lock`, then `scripts/check.sh`, and fix what the new version flags in the same commit. Dependabot proposes dependency and GitHub Actions updates in the private repository.
+`mise outdated` lists newer versions of the pinned tools. Update one in its own commit: change `mise.toml`, run `mise install` and `mise lock`, then `scripts/check.sh`, and fix what the new version flags in the same commit. Dependabot proposes dependency and GitHub Actions updates.
